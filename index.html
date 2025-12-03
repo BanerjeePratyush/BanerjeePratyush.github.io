@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pratyush Banerjee • Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Portfolio of Pratyush Banerjee, CSE undergrad at VIT Bhopal (Batch 2025–2029)."
+  />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --bg-elevated: #111218;
+      --fg: #f5f5f7;
+      --muted: #a0a3af;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.15);
+      --border-subtle: #1f2230;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Inter", "Segoe UI", sans-serif;
+      --radius-lg: 14px;
+      --radius-full: 999px;
+      --shadow-soft: 0 18px 60px rgba(0, 0, 0, 0.6);
+      --transition-fast: 150ms ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      scroll-behavior: smooth;
+      background: radial-gradient(circle at top, #15162a 0, #050608 52%);
+      color: var(--fg);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 980px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.02), transparent);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: var(--shadow-soft);
+      padding: 22px 22px 28px;
+      backdrop-filter: blur(26px);
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 24px 26px 32px;
+      }
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 0, #818cf8, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: var(--fg);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: none;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 4px 0;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, #818cf8, #4f46e5);
+      transition: width var(--transition-fast);
+    }
+
+    nav a:hover {
+      color: var(--fg);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      nav {
+        display: flex;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #bbf7d0, #22c55e);
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.15);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr);
+      gap: 22px;
+    }
+
+    @media (min-width: 900px) {
+      main {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+
+    /* Hero / Left column */
+    .hero {
+      padding-right: 4px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 14px 0 10px;
+    }
+
+    .hero-title span {
+      color: #c7d2fe;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border-radius: var(--radius-full);
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: var(--fg);
+      box-shadow: 0 14px 40px rgba(79, 70, 229, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 60px rgba(79, 70, 229, 0.75);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(129, 140, 248, 0.8);
+      color: var(--fg);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-icon {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* Right column */
+    .right-column {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #18181b 0, #020617 60%);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 14px 16px 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .card-tag {
+      font-size: 11px;
+      color: #c7d2fe;
+      padding: 4px 9px;
+      border-radius: var(--radius-full);
+      background: rgba(79, 70, 229, 0.2);
+      border: 1px solid rgba(129, 140, 248, 0.8);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .skill-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--fg);
+    }
+
+    .skill-pill span {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-left: 6px;
+    }
+
+    .timeline {
+      display: grid;
+      row-gap: 14px;
+      font-size: 13px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr);
+      column-gap: 10px;
+      align-items: flex-start;
+    }
+
+    .timeline-line {
+      width: 2px;
+      background: linear-gradient(to bottom, #4f46e5, transparent);
+      border-radius: 999px;
+      margin: 4px auto 0;
+      height: 100%;
+    }
+
+    .timeline-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 2px solid #818cf8;
+      background: #020617;
+      margin-top: 3px;
+    }
+
+    .timeline-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .timeline-title {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .timeline-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .timeline-tag {
+      font-size: 11px;
+      color: #c7d2fe;
+      margin-top: 4px;
+    }
+
+    /* Sections: About, Projects, Contact */
+    section {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    section h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .about-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .project-card {
+      padding: 10px 11px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: radial-gradient(circle at top left, #020617 0, #020617 42%, #020617 100%);
+      transition: border-color var(--transition-fast), transform var(--transition-fast),
+        background var(--transition-fast);
+      cursor: default;
+    }
+
+    .project-card:hover {
+      border-color: rgba(129, 140, 248, 0.85);
+      transform: translateY(-1px);
+      background: radial-gradient(circle at top left, #111827 0, #020617 60%);
+    }
+
+    .project-name {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .project-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .project-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .contact-email {
+      padding: 6px 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--fg);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-avatar">PB</div>
+        <div class="brand-text">
+          <div class="brand-name">Pratyush Banerjee</div>
+          <div class="brand-sub">CSE • VIT Bhopal</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          Available for internships
+        </div>
+
+        <h1 class="hero-title">
+          2nd-year CSE student<br />
+          exploring <span>Java</span>, <span>Python</span> and <span>Rust</span>.
+        </h1>
+
+        <p class="hero-subtitle">
+          Pratyush is a Computer Science and Engineering undergraduate at
+          Vellore Institute of Technology, Bhopal (Batch 2025 – 2029), building
+          a strong foundation in programming, problem solving, and modern
+          software development.
+        </p>
+
+        <div class="hero-meta">
+          <span>VIT Bhopal • B.Tech CSE • 4-year programme</span>
+          <span>Currently in 2nd year</span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:pratyush06banerjee@gmail.com">
+            <span class="btn-icon">↗</span>
+            Contact Pratyush
+          </a>
+          <a class="btn btn-secondary" href="#projects">
+            <span class="btn-icon">▸</span>
+            View projects
+          </a>
+        </div>
+
+        <section id="about">
+          <h2>About</h2>
+          <p class="about-text">
+            Hi, I am Pratyush Banerjee, a Computer Science and Engineering
+            student at Vellore Institute of Technology, Bhopal. I started my
+            B.Tech in 2025 and will graduate in 2029. I enjoy writing clean
+            code, understanding how systems work under the hood, and learning
+            new tools that help me build better software.
+            <br /><br />
+            My current focus is on strengthening my problem-solving skills,
+            exploring object-oriented design with Java, writing scripts and
+            small tools in Python, and learning systems programming concepts
+            through Rust.
+          </p>
+        </section>
+      </section>
+
+      <aside class="right-column">
+        <div class="card" id="skills">
+          <div class="card-header">
+            <div class="card-title">Skills snapshot</div>
+            <div class="card-tag">Growing</div>
+          </div>
+          <div class="skills-grid">
+            <div class="skill-pill">
+              Java
+              <span>Core • OOP</span>
+            </div>
+            <div class="skill-pill">
+              Python
+              <span>Scripting • Basics</span>
+            </div>
+            <div class="skill-pill">
+              Rust
+              <span>Learning</span>
+            </div>
+            <div class="skill-pill">
+              Data structures
+              <span>Arrays • Lists</span>
+            </div>
+            <div class="skill-pill">
+              Git & GitHub
+              <span>Version control</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Education</div>
+            <div class="card-tag">2025 – 2029</div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-line"></div>
+              </div>
+              <div class="timeline-content">
+                <div class="timeline-title">
+                  B.Tech in Computer Science and Engineering
+                </div>
+                <div class="timeline-meta">
+                  Vellore Institute of Technology, Bhopal Campus
+                </div>
+                <div class="timeline-meta">2025 – 2029 (4-year programme)</div>
+                <div class="timeline-tag">Core CS fundamentals • Programming</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-name">DSA Practice & Problem Solving</div>
+          <div class="project-meta">
+            Solving programming problems regularly to build strong fundamentals
+            in data structures, algorithms, and clean coding practices.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">Java</span>
+            <span class="project-tag">Algorithms</span>
+            <span class="project-tag">Competitive programming</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-name">Python Automation Scripts</div>
+          <div class="project-meta">
+            Small utilities and scripts to automate repetitive tasks and explore
+            standard libraries and basic file/CLI handling.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Automation</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-name">Learning Rust</div>
+          <div class="project-meta">
+            Exploring Rust to understand memory safety, ownership, and systems
+            programming by building small command-line tools.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">Rust</span>
+            <span class="project-tag">CLI</span>
+            <span class="project-tag">Systems</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-name">Upcoming Academic Projects</div>
+          <div class="project-meta">
+            Will be adding course projects and personal experiments in web
+            development, problem solving, and systems programming.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">Java</span>
+            <span class="project-tag">Python</span>
+            <span class="project-tag">Rust</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-row">
+        <div>
+          <div class="contact-label">Email</div>
+          <a class="contact-email" href="mailto:pratyush06banerjee@gmail.com">
+            pratyush06banerjee@gmail.com
+          </a>
+        </div>
+        <div>
+          <div class="contact-label">Status</div>
+          <span class="project-tag">Open to internships & opportunities</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="year"></span> Pratyush Banerjee</span>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
